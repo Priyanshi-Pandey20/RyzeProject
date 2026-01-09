@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryze AI - Let AI Manage Your Ads</title>
+  <style>
+    :root {
+      --emerald-green: #10B981;
+      --sunset-gold: #F59E0B;
+      --warm-cream: #FEF3C7;
+      --clean-white: #FFFFFF;
+      --charcoal-gray: #1F2937;
+      --shadow-soft: 0 10px 30px rgba(16, 185, 129, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', 'Inter', -apple-system, sans-serif;
+      background: linear-gradient(135deg, #F0FDF4 0%, #D1FAE5 100%);
+      color: var(--charcoal-gray);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* SIMPLE CLEAN HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      z-index: 100;
+      padding: 1.5rem 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--emerald-green), var(--sunset-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    nav a {
+      margin-left: 2.5rem;
+      color: var(--charcoal-gray);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    nav a:hover {
+      color: var(--emerald-green);
+    }
+
+    .cta-header {
+      background: linear-gradient(135deg, var(--emerald-green), var(--sunset-gold));
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 8rem 0 6rem;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      font-weight: 700;
+      color: var(--charcoal-gray);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      color: #6B7280;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .signup-card {
+      background: white;
+      padding: 3rem 4rem;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .email-input {
+      width: 100%;
+      padding: 1.2rem 1.8rem;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.3s;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .email-input:focus {
+      outline: none;
+      border-color: var(--emerald-green);
+    }
+
+    .signup-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--emerald-green), var(--sunset-gold));
+      color: white;
+      border: none;
+      padding: 1.3rem;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .signup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
+    }
+
+    /* FEATURES SECTION */
+    .features {
+      padding: 8rem 2rem;
+      background: white;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 4rem;
+      color: var(--charcoal-gray);
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+    }
+
+    .feature-card {
+      padding: 3rem 2.5rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: all 0.3s;
+      border-top: 4px solid transparent;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature-card:nth-child(1) { border-top-color: var(--emerald-green); }
+    .feature-card:nth-child(2) { border-top-color: var(--sunset-gold); }
+    .feature-card:nth-child(3) { border-top-color: #059669; }
+
+    .feature-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--charcoal-gray);
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .feature-card p {
+      color: #6B7280;
+      line-height: 1.7;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* STATS */
+    .stats {
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #F0FDF4 0%, #D1FAE5 100%);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--emerald-green), var(--sunset-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: #6B7280;
+      margin-top: 0.5rem;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 8rem 2rem;
+      background: white;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .testimonial {
+      background: #F9FAFB;
+      padding: 2.5rem;
+      border-radius: 20px;
+      border-left: 5px solid var(--emerald-green);
+    }
+
+    .testimonial-text {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .testimonial-author {
+      font-weight: 500;
+      color: var(--charcoal-gray);
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* PRICING */
+    .pricing {
+      padding: 8rem 2rem;
+      background: linear-gradient(135deg, #F0FDF4 0%, #D1FAE5 100%);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: white;
+      padding: 3.5rem 3rem;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card.featured {
+      transform: scale(1.05);
+      box-shadow: 0 25px 50px rgba(16, 185, 129, 0.2);
+    }
+
+    .price-card.featured .popular-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: -2rem;
+      background: var(--sunset-gold);
+      color: white;
+      padding: 0.5rem 3rem;
+      border-radius: 50px;
+      transform: rotate(45deg);
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .price-header {
+      margin-bottom: 2rem;
+    }
+
+    .price-value {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--charcoal-gray);
+      margin-bottom: 0.5rem;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .price-period {
+      color: #6B7280;
+      font-size: 1.1rem;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .price-plan {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--charcoal-gray);
+      margin-bottom: 2.5rem;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .price-features li {
+      padding: 1rem 0;
+      color: #6B7280;
+      border-bottom: 1px solid #F3F4F6;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .price-features li:last-child {
+      border-bottom: none;
+    }
+
+    .price-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--emerald-green), var(--sunset-gold));
+      color: white;
+      border: none;
+      padding: 1.2rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal-gray);
+      color: white;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    footer p {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .header-container {
+        padding: 0 1.5rem;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav {
+        order: 3;
+      }
+
+      .features-grid,
+      .testimonial-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 4rem 1.5rem;
+      }
+
+      .signup-card {
+        padding: 2.5rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Ryze AI</div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a href="#pricing" class="cta-header">Get Started</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Let AI Manage Your Ads</h1>
+    <p>Replace expensive agencies with intelligent automation that works 24/7 across Meta, Google, TikTok and more.</p>
+    <div class="signup-card">
+      <form>
+        <input type="email" class="email-input" placeholder="Enter your email address">
+        <button type="submit" class="signup-btn">Start Free Trial</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title">Everything You Need</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Smart Optimization</h3>
+          <p>24/7 monitoring across all platforms. Automatically scales winning ads and pauses underperformers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>Creative Engine</h3>
+          <p>Generates 100+ high-CTR ad variations 10x faster than agencies. AI evolves creatives automatically.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Budget Automation</h3>
+          <p>Real-time spend allocation to highest ROI campaigns. Maximizes profit without human oversight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <span class="stat-number">+240%</span>
+          <div class="stat-label">ROAS Increase</div>
+        </div>
+        <div>
+          <span class="stat-number">-72%</span>
+          <div class="stat-label">CPC Reduction</div>
+        </div>
+        <div>
+          <span class="stat-number">230+</span>
+          <div class="stat-label">Brands Using Ryze</div>
+        </div>
+        <div>
+          <span class="stat-number">$15M+</span>
+          <div class="stat-label">Monthly Ad Spend</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <h2 class="section-title">Trusted By Growth Leaders</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="testimonial-text">"Replaced our $120k/mo agency with Ryze. +240% ROAS in first month. Complete game changer."</div>
+          <div class="testimonial-author">Sarah K., E-commerce Founder</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-text">"CPC dropped 72%. Saved 50+ hours per week. Ryze runs better than any human team we've used."</div>
+          <div class="testimonial-author">Mike D., Marketing Director</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-text">"Perfectly manages $15M+ monthly spend across all platforms. Flawless execution every time."</div>
+          <div class="testimonial-author">David L., Head of Growth</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <h2 class="section-title">Simple Pricing</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-header">
+            <div class="price-value">$99</div>
+            <div class="price-period">per month</div>
+          </div>
+          <div class="price-plan">Starter</div>
+          <ul class="price-features">
+            <li>Meta + Google Ads</li>
+            <li>$1M monthly spend limit</li>
+            <li>AI Creative Generation</li>
+          </ul>
+          <button class="price-btn">Get Started</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <div class="price-header">
+            <div class="price-value">$299</div>
+            <div class="price-period">per month</div>
+          </div>
+          <div class="price-plan">Pro</div>
+          <ul class="price-features">
+            <li>All Major Platforms</li>
+            <li>$10M monthly spend limit</li>
+            <li>Priority Support</li>
+            <li>Custom Workflows</li>
+          </ul>
+          <button class="price-btn">Get Started</button>
+        </div>
+
+        <div class="price-card">
+          <div class="price-header">
+            <div class="price-value">Custom</div>
+          </div>
+          <div class="price-plan">Enterprise</div>
+          <ul class="price-features">
+            <li>Unlimited Spend</li>
+            <li>Custom AI Models</li>
+            <li>Dedicated Team</li>
+            <li>Full API Access</li>
+          </ul>
+          <button class="price-btn">Contact Us</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Ryze AI. No contracts. Cancel anytime. Trusted by 230+ brands.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Form handling
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('button[type="submit"]');
+        const original = btn.textContent;
+        btn.textContent = '🚀 Getting Started...';
+        btn.disabled = true;
+        
+        setTimeout(() => {
+          btn.innerHTML = '✅ Welcome to Ryze!';
+          btn.style.background = '#059669';
+        }, 1500);
+        
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.disabled = false;
+          btn.style.background = '';
+        }, 3000);
+      });
+    });
+
+    // Price button handlers
+    document.querySelectorAll('.price-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const original = this.textContent;
+        this.textContent = 'Redirecting...';
+        // Simulate redirect delay
+        setTimeout(() => {
+          this.textContent = original;
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
